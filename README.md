@@ -1,4 +1,4 @@
-# JavaShopServiceExtended
+# ShopServiceExtended
 
 Eine Java-Konsolenanwendung, die Bestellungen aus einer Textdatei verarbeitet
 und den Lagerbestand prüft. Beim Start stehen vier Beispielprodukte mit je
