@@ -1,15 +1,22 @@
 import java.io.IOException;
 import java.io.PrintStream;
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
-import java.math.BigDecimal;
-import java.util.LinkedHashMap;
 
 public class Main {
+    private static final DateTimeFormatter ORDER_TIMESTAMP_FORMAT =
+            DateTimeFormatter.ofPattern("dd.MM.uuuu HH:mm:ss", Locale.GERMANY)
+                    .withZone(ZoneId.of("Europe/Berlin"));
+
     public static void main(String[] args) throws IOException {
         ProductRepo productRepo = new ProductRepo();
         productRepo.addProduct(new Product("2", "Banane", BigDecimal.TEN));
@@ -74,9 +81,23 @@ public class Main {
 
                     shopService.updateOrder(orderId, OrderStatus.valueOf(parts[2]));
                 }
-                case "printOrders" -> shopService.getOrders().forEach(output::println);
+                case "printOrders" -> shopService.getOrders().forEach(order -> printOrder(order, output));
                 default -> throw new IllegalArgumentException("Unbekannter Befehl " + parts[0]);
             }
         }
+    }
+
+    private static void printOrder(Order order, PrintStream output) {
+        output.printf("Order:\t%s%n", order.id());
+        output.println("Products:");
+
+        for (Product product : order.products()) {
+            output.printf("\t- %s%n", product.name());
+            output.printf("\t\tID:\t%s%n", product.id());
+            output.printf("\t\tQuantity:\t%s%n", product.quantity().toPlainString());
+        }
+
+        output.printf("Status:\t%s%n", order.status());
+        output.printf("Ordered at:\t%s%n%n", ORDER_TIMESTAMP_FORMAT.format(order.orderedAt()));
     }
 }
