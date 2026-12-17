@@ -2,6 +2,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -27,11 +28,11 @@ class ProductRepoTest {
         ProductRepo repo = new ProductRepo();
 
         //WHEN
-        Product actual = repo.getProductById("1");
+        Optional<Product> actual = repo.getProductById("1");
 
         //THEN
         Product expected = new Product("1", "Apfel");
-        assertEquals(expected, actual);
+        assertEquals(Optional.of(expected), actual);
     }
 
     @org.junit.jupiter.api.Test
@@ -46,7 +47,7 @@ class ProductRepoTest {
         //THEN
         Product expected = new Product("2", "Banane");
         assertEquals(expected, actual);
-        assertEquals(expected, repo.getProductById("2"));
+        assertEquals(Optional.of(expected), repo.getProductById("2"));
     }
 
     @org.junit.jupiter.api.Test
@@ -58,6 +59,6 @@ class ProductRepoTest {
         repo.removeProduct("1");
 
         //THEN
-        assertNull(repo.getProductById("1"));
+        assertTrue(repo.getProductById("1").isEmpty());
     }
 }

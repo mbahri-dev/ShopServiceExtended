@@ -1,5 +1,6 @@
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,13 +8,15 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class OrderMapRepoTest {
 
+    private static final Instant ORDERED_AT = Instant.parse("2026-01-01T10:00:00Z");
+
     @Test
     void getOrders() {
         //GIVEN
         OrderMapRepo repo = new OrderMapRepo();
 
         Product product = new Product("1", "Apfel");
-        Order newOrder = new Order("1", List.of(product), OrderStatus.PROCESSING);
+        Order newOrder = new Order("1", List.of(product), OrderStatus.PROCESSING, ORDERED_AT);
         repo.addOrder(newOrder);
 
         //WHEN
@@ -22,7 +25,7 @@ class OrderMapRepoTest {
         //THEN
         List<Order> expected = new ArrayList<>();
         Product product1 = new Product("1", "Apfel");
-        expected.add(new Order("1", List.of(product1), OrderStatus.PROCESSING));
+        expected.add(new Order("1", List.of(product1), OrderStatus.PROCESSING, ORDERED_AT));
 
         assertEquals(expected, actual);
     }
@@ -33,7 +36,7 @@ class OrderMapRepoTest {
         OrderMapRepo repo = new OrderMapRepo();
 
         Product product = new Product("1", "Apfel");
-        Order newOrder = new Order("1", List.of(product), OrderStatus.PROCESSING);
+        Order newOrder = new Order("1", List.of(product), OrderStatus.PROCESSING, ORDERED_AT);
         repo.addOrder(newOrder);
 
         //WHEN
@@ -41,7 +44,7 @@ class OrderMapRepoTest {
 
         //THEN
         Product product1 = new Product("1", "Apfel");
-        Order expected = new Order("1", List.of(product1), OrderStatus.PROCESSING);
+        Order expected = new Order("1", List.of(product1), OrderStatus.PROCESSING, ORDERED_AT);
 
         assertEquals(expected, actual);
     }
@@ -51,14 +54,14 @@ class OrderMapRepoTest {
         //GIVEN
         OrderMapRepo repo = new OrderMapRepo();
         Product product = new Product("1", "Apfel");
-        Order newOrder = new Order("1", List.of(product), OrderStatus.PROCESSING);
+        Order newOrder = new Order("1", List.of(product), OrderStatus.PROCESSING, ORDERED_AT);
 
         //WHEN
         Order actual = repo.addOrder(newOrder);
 
         //THEN
         Product product1 = new Product("1", "Apfel");
-        Order expected = new Order("1", List.of(product1), OrderStatus.PROCESSING);
+        Order expected = new Order("1", List.of(product1), OrderStatus.PROCESSING, ORDERED_AT);
         assertEquals(expected, actual);
         assertEquals(expected, repo.getOrderById("1"));
     }
@@ -67,7 +70,7 @@ class OrderMapRepoTest {
     void removeOrder() {
         //GIVEN
         OrderMapRepo repo = new OrderMapRepo();
-        repo.addOrder(new Order("1", List.of(new Product("1", "Apfel")), OrderStatus.PROCESSING));
+        repo.addOrder(new Order("1", List.of(new Product("1", "Apfel")), OrderStatus.PROCESSING, ORDERED_AT));
 
         //WHEN
         repo.removeOrder("1");
